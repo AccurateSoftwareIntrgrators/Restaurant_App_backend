@@ -18,6 +18,7 @@ import UnitRoute from "./Routes/UnitRoute.js";
 import SupplierRoute from "./Routes/SupplierRoute.js";
 import StockTransactionRoute from "./Routes/StockTransactionRoute.js";
 import UserTypeRoute from "./Routes/UserTypeRoute.js";
+import UserRoute from "./Routes/UserRoute.js";
 
 
 
@@ -53,6 +54,7 @@ app.use("/units", UnitRoute);
 app.use("/suppliers", SupplierRoute);
 app.use("/stock-transactions", StockTransactionRoute);;
 app.use("/user-type", UserTypeRoute);
+app.use("/user", UserRoute);
 
 
 
