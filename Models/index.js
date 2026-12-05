@@ -12,6 +12,8 @@ import Unit from "./Unit.js";
 import Supplier from "./Supplier.js";
 import StockTransaction from "./StockTransaction.js";
 import RecipeIngredient from "./RecipeIngredient.js";
+import User from "./User.js";
+import UserType from "./UserType.js";
 
 
 // ===== Menu =====
@@ -87,4 +89,6 @@ export {
   Supplier,
   StockTransaction,
   RecipeIngredient,
+  User,
+  UserType
 };

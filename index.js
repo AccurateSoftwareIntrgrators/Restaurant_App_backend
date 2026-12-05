@@ -12,6 +12,13 @@ import LocationRoute from "./Routes/LocationRoutes.js";
 import EmployeeRoute from "./Routes/EmployeeRoute.js";
 import PositionRoute from "./Routes/PositionRoute.js";
 import EmployeeTypeRoute from "./Routes/EmployeeTypeRoute.js";
+import InventoryItemRoute from "./Routes/InventoryItemRoute.js";
+import InventoryCategoryRoute from "./Routes/InventoryCategoryRoute.js";
+import UnitRoute from "./Routes/UnitRoute.js";
+import SupplierRoute from "./Routes/SupplierRoute.js";
+import StockTransactionRoute from "./Routes/StockTransactionRoute.js";
+import UserTypeRoute from "./Routes/UserTypeRoute.js";
+
 
 
 const app = express();
@@ -40,6 +47,13 @@ app.use("/locations", LocationRoute);
 app.use("/employees", EmployeeRoute);
 app.use("/positions", PositionRoute);
 app.use("/employee-types", EmployeeTypeRoute);
+app.use("/inventory-items", InventoryItemRoute);
+app.use("/inventory-categories", InventoryCategoryRoute);
+app.use("/units", UnitRoute);
+app.use("/suppliers", SupplierRoute);
+app.use("/stock-transactions", StockTransactionRoute);;
+app.use("/user-type", UserTypeRoute);
+
 
 
 

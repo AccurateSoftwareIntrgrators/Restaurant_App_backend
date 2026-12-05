@@ -1,6 +1,7 @@
 import { ForeignKeyConstraintError, UniqueConstraintError, ValidationError } from "sequelize";
 import { Employee, Position, EmployeeType } from "../Models/index.js";
 import logger from "../src/logger.js";
+import { hashPassword } from "../helpers/hashPassword.js";
 
 const employeeIncludes = [
   { model: Position, as: "position", attributes: ["id", "name"] },
@@ -56,8 +57,12 @@ const getSingleEmployee = async (req, res) => {
 // Create employee
 //===============================
 const createEmployee = async (req, res) => {
-  const { name, email, nationalId, phone, address, emergencyContact, positionId, salary, employmentDate, employeeStatus, employeeTypeId, employeeId } = req.body;
-  logger.info({ name, employeeId, positionId, employeeTypeId }, "Creating new employee");
+  const { name, email, password, nationalId, phone, address, emergencyContact, positionId, salary, employmentDate, employeeStatus, employeeTypeId, employeeId, locationId } = req.body;
+  logger.info({ name, employeeId, password, positionId, employeeTypeId, locationId }, "Creating new employee");
+
+  if (!password) {
+  return res.status(400).json({ message: 'Password is required' });
+}
 
   try {
     const isEmployeeIdExists = await Employee.findOne({ where: { employeeId } });
@@ -66,9 +71,12 @@ const createEmployee = async (req, res) => {
       return res.status(400).json({ message: "Employee ID already exists" });
     }
 
+    const hashedPassword = await hashPassword(password);
+
     const created = await Employee.create({
       name,
       email,
+      password: hashedPassword,
       nationalId,
       phone,
       address,
@@ -79,6 +87,7 @@ const createEmployee = async (req, res) => {
       employeeStatus,
       employeeTypeId,
       employeeId,
+      locationId,
     });
 
     // Re-fetch so the response includes the related names
@@ -113,8 +122,8 @@ const createEmployee = async (req, res) => {
 //===============================
 const updateEmployee = async (req, res) => {
   const { id } = req.params;
-  const { name, email, nationalId, phone, address, emergencyContact, positionId, salary, employmentDate, employeeStatus, employeeTypeId } = req.body;
-  logger.info({ id, name, positionId, employeeTypeId }, "Updating employee");
+  const { name, email, nationalId, phone, address, emergencyContact, positionId, salary, employmentDate, employeeStatus, employeeTypeId, locationId } = req.body;
+  logger.info({ id, name, positionId, employeeTypeId, locationId }, "Updating employee");
 
   try {
     const employee = await Employee.findOne({ where: { id, isDeleted: false } });
@@ -135,6 +144,7 @@ const updateEmployee = async (req, res) => {
       employmentDate,
       employeeStatus,
       employeeTypeId,
+      locationId,
     });
 
     const updated = await Employee.findByPk(id, { include: employeeIncludes });

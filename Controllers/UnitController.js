@@ -17,6 +17,7 @@ const getAllUnits = async (req, res) => {
       order: [["id", "ASC"]],
     });
     logger.info({ count: records.length }, "Fetched all units");
+    
     res.status(200).json(records);
   } catch (err) {
     logger.error({ err }, "Error fetching units");
